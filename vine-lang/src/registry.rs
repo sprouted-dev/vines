@@ -147,7 +147,8 @@ impl OperatorSpec {
     }
 
     /// Declare what the operator reaches outside, such as `git` or
-    /// `facts.read`. An operator that declares nothing is pure.
+    /// `facts.read`. Registration accepts at most one distinct touch.
+    /// An operator that declares nothing is pure.
     #[must_use]
     pub fn touches<I, S>(mut self, names: I) -> Self
     where
@@ -320,8 +321,8 @@ impl Registry {
     ///
     /// Refused: a name that breaks those rules, a dotted name on an
     /// operator that touches nothing ([`RegistryError::TouchesNothing`]),
-    /// a name already registered, and a touch that is not dot-separated
-    /// lower `snake_case` words.
+    /// a name already registered, multiple distinct touches, or a touch
+    /// that is not dot-separated lower `snake_case` words.
     ///
     /// # Errors
     ///
@@ -442,6 +443,9 @@ impl Registry {
                 operator: name.clone(),
                 touch: bad.clone(),
             });
+        }
+        if spec.touches.len() > 1 {
+            return Err(RegistryError::MultipleTouches(name.clone()));
         }
         Ok(())
     }

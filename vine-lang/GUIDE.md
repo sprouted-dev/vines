@@ -44,7 +44,7 @@ The caller registers more operators by name, such as `git.worktree_add`. The lib
 A registered operator declares what it touches. That decides how a vine treats it:
 
 - One that touches nothing is pure. A vine writes it by its name, `set: { ... }`, and a saved run does not save it: a replay runs it again.
-- One that touches something reaches outside. It must declare what it touches. A vine runs it with `call` or `tap`. Its result is saved, so a replay does not run it again. What it touches counts toward the vine's reach. It must be safe to run twice.
+- One that touches something reaches outside. It must declare exactly one touch, such as `git` or `agent.run`. Split work that needs two distinct touches into two operators. A vine runs it with `call` or `tap`. Its result is saved, so a replay does not run it again. What it touches counts toward the vine's reach. It must be safe to run twice.
 - A stream operator gives many items and then an end. It always reaches outside, so it follows the same rules. One that can give its items again from any point is replayable.
 
 `Registry::register` registers both kinds of operator that give one result. `Registry::register_stream` and `Registry::register_replayable_stream` register stream operators.
