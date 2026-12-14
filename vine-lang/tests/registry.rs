@@ -66,6 +66,19 @@ fn an_operator_that_says_what_it_touches_must_name_it_well() {
 }
 
 #[test]
+fn an_operator_cannot_declare_two_distinct_touches() {
+    let mut reg = Registry::new();
+    let spec = OperatorSpec::new("work.copy").touches(["git", "agent"]);
+    let refused = Err(RegistryError::MultipleTouches("work.copy".into()));
+    assert_eq!(reg.register(spec.clone(), noop), refused);
+    assert_eq!(reg.register_stream(spec.clone(), empty), refused);
+    assert_eq!(reg.register_replayable_stream(spec, empty), refused);
+
+    let corrected = OperatorSpec::new("work.copy").touches(["git", "git"]);
+    reg.register(corrected, noop).unwrap();
+}
+
+#[test]
 fn the_core_operators_are_set_and_select_and_touch_nothing() {
     let specs = Registry::new().specs();
     let names: Vec<&str> = specs.iter().map(|s| s.name.as_str()).collect();

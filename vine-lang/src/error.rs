@@ -29,6 +29,9 @@ pub enum RegistryError {
     /// An operator that reaches outside declares no touch.
     #[error("operator `{0}` declares it touches nothing; a stream operator, or one with a dotted name such as `git.worktree_add`, reaches outside and must say what it touches")]
     TouchesNothing(String),
+    /// An operator declares more than one distinct touch.
+    #[error("operator `{0}` declares multiple touches. Split it into one operator per touch")]
+    MultipleTouches(String),
 }
 
 /// A vine document was refused before it ran.
