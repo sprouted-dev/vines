@@ -11,7 +11,7 @@
 //! An output's tag is dropped when the run hands the output out, so an item
 //! is not done until its outputs have been handed out.
 //!
-//! The same idea works one level down. In a saved run, each item a stream
+//! The same rule applies one level down. In a saved run, each item a stream
 //! operator that gives its items again gives gets a tag of its own, numbered
 //! from 1 within that call and counted by a ledger of the call's own. It
 //! holds the tag of the value the operator was given, so that value is not done

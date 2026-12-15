@@ -240,7 +240,7 @@
 //! One registered with
 //! [`Registry::register_replayable_stream`](crate::Registry::register_replayable_stream)
 //! says it can give its items again from any item it gave, as a host that
-//! stores what a session wrote can. Then the position idea works one level
+//! stores what a session wrote can. Then position tracking works one level
 //! down. The items a call gives are numbered from 1, and each gets a tag
 //! that holds the tag of the item that started the call. When the last
 //! clone of item `k`'s tag is gone, item `k` is done, and the call's own
