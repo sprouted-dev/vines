@@ -66,3 +66,7 @@ preflight: fmt-check clippy doc shape script-test test mutants
 install-hooks:
     git config core.hooksPath .githooks
     @echo "core.hooksPath = .githooks; bypass one commit with 'git commit --no-verify'"
+
+# Measure standalone streams and bounded delivery in release mode (JSON).
+performance:
+    @python3 scripts/performance.py

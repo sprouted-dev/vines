@@ -227,3 +227,24 @@ Time-dependent tests run under `tokio::time::pause` and are deterministic.
 ## License
 
 Licensed under either of the [Apache License, Version 2.0](LICENSE-APACHE) or the [MIT license](LICENSE-MIT), at your option.
+
+## Standalone performance
+
+On macOS or Linux with Python 3.9+, run `just performance > /tmp/vines.json`
+on quiet hardware. One locked release build supplies seven samples of one
+million events per case. For a wiring check only, use
+`VINES_EVENTS=4096 VINES_SAMPLES=3 just performance`. Keep reports outside Git.
+
+For every runtime change, compare clean before and after builds on the same
+machine with matching toolchain, settings and workloads. Check raw variation
+and median throughput, incremental map cost, pending sends, queue depth and
+peak process memory together. Repeat noisy comparisons. The slow reader
+yields after every item. Both readers verify complete ordered delivery.
+Normal tests exercise these workloads without timing thresholds.
+
+Each release cycle, repeat the standalone and integrated comparisons.
+Pick a measured bottleneck for a focused optimization challenge when Vines
+comes up in rotation. Treat 10× as a stretch goal. Independently verify
+correctness, adjacent workloads, memory and complexity before accepting a
+change. Record gains, regressions and unsuccessful experiments in the
+owning garden.
